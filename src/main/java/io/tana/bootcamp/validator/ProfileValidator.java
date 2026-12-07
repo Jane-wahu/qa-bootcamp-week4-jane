@@ -19,4 +19,21 @@ public class ProfileValidator {
         }
         return user.getSettings().getNotifications();
     }
+
+    /**
+     * Returns the notification status as on, off or not set.
+     */
+    public static String notificationLabel(User user) {
+        if (user == null
+                || user.getSettings() == null
+                || user.getSettings().getNotifications() == null) {
+            return "not set";
+        }
+
+        if (user.getSettings().getNotifications()) {
+            return "on";
+        }
+
+        return "off";
+    }
 }
